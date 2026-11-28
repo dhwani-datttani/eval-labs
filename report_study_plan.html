@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gemini Prompt Evaluation Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.5; margin: 24px; color: #333; }
+        .summary { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+        .stat { background: #f1f3f5; padding: 14px 18px; min-width: 150px; }
+        .value { display: block; font-size: 1.4rem; font-weight: bold; margin-top: 5px; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+        th { background: #343a40; color: white; }
+        pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+        .score { display: inline-block; padding: 4px 8px; font-weight: bold; }
+        .score-high { background: #d8f3dc; color: #1b5e20; }
+        .score-medium { background: #fff3cd; color: #795548; }
+        .score-low { background: #f8d7da; color: #842029; }
+        
+        body { font-size: 13px; margin: 16px; }
+        table { table-layout: fixed; }
+        th:nth-child(1), td:nth-child(1) { width: 14%; }
+        th:nth-child(2), td:nth-child(2) { width: 17%; }
+        th:nth-child(3), td:nth-child(3) { width: 17%; }
+        th:nth-child(4), td:nth-child(4) { width: 30%; }
+        th:nth-child(5), td:nth-child(5) { width: 6%; }
+        th:nth-child(6), td:nth-child(6) { width: 16%; }
+        pre { font-size: 12px; }
+        summary { cursor: pointer; color: #0b5ed7; margin-top: 6px; }
+        
+    </style>
+</head>
+<body>
+    <h1>Gemini Prompt Evaluation Report</h1>
+    <section class="summary">
+        <div class="stat">Total test cases<span class="value">6</span></div>
+        <div class="stat">Average score<span class="value">6.5 / 10</span></div>
+        <div class="stat">Pass rate (score >= 7)<span class="value">50.0%</span></div>
+    </section>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th><th>Prompt inputs</th><th>Solution criteria</th>
+                    <th>Output</th><th>Score</th><th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>Intermediate student cramming for an Operating Systems midterm on Virtual Memory, Deadlocks, and Process Synchronization, requiring an intense study schedule with active recall breaks.</td>
+            <td><strong>experience:</strong> Intermediate undergraduate computer science student with basic C programming and OS fundamentals knowledge.<br><strong>learning_goals:</strong> Cram for an Operating Systems midterm tomorrow using an intense, high-retention one-day schedule with active recall techniques.<br><strong>topics:</strong> Virtual Memory (paging, page replacement algorithms), Deadlocks (Banker&#x27;s algorithm, detection/prevention), and Process Synchronization (semaphores, mutexes, classic concurrency problems).</td>
+            <td>- Provides a compact, time-blocked 1-day study schedule covering Virtual Memory, Deadlocks, and Process Synchronization.<br>- Explicitly incorporates active recall prompts or self-testing exercises during study blocks or breaks.<br>- Includes designated rest breaks and recommends specific study resources suitable for Operating Systems topics.</td>
+            <td><pre>Here is an intensive, high-retention **1-Day Emergency OS Midterm Study Plan** tailored for an intermediate CS student. 
+
+This plan uses **Active Recall** and the **Feynman Technique** instead of passive reading to maximize retention in a short period.
+
+---
+
+### 🚨 Golden Rules for Today
+1. **Put your phone in another room** during study blocks.
+2. **Do not passively re-read slides.** Write down me ...</pre><details><summary>Show full answer (6648 chars)</summary><pre>Here is an intensive, high-retention **1-Day Emergency OS Midterm Study Plan** tailored for an intermediate CS student. 
+
+This plan uses **Active Recall** and the **Feynman Technique** instead of passive reading to maximize retention in a short period.
+
+---
+
+### 🚨 Golden Rules for Today
+1. **Put your phone in another room** during study blocks.
+2. **Do not passively re-read slides.** Write down mechanisms, draw diagrams, and solve numerical problems by hand.
+3. **Pencil &amp; Paper open at all times:** You will learn OS algorithms by *tracing* them manually.
+
+---
+
+### 📚 Recommended High-Yield Resources
+* **Text/Notes:** 
+  * *Operating Systems: Three Easy Pieces (OSTEP)* by Arpaci-Dusseau (Free online, clear, concise chapters on Virtual Memory &amp; Concurrency).
+  * *Operating System Concepts* (Silberschatz/Galvin/Gagne) – Chapter summaries and exercise problems.
+* **Video Crash Courses (1.5x Speed):**
+  * **Neso Academy (YouTube):** Best for step-by-step algorithms (Banker’s, Page Replacement, Address Translation).
+  * **Jacob Sorber (YouTube):** Excellent, short C-code demonstrations of `pthread_mutex` and semaphores.
+* **Practice Problems:**
+  * GeeksforGeeks OS Quizzes (for fast self-assessment).
+
+---
+
+### 🗓️ The 1-Day Master Schedule
+
+```
+  08:00 AM - 11:30 AM | BLOCK 1: Process Synchronization &amp; Concurrency
+  11:30 AM - 12:30 PM | LUNCH &amp; Mental Reset
+  12:30 PM - 03:30 PM | BLOCK 2: Virtual Memory &amp; Page Replacement
+  03:30 PM - 04:00 PM | REFRESHER BREAK (Walk/Hydrate)
+  04:00 PM - 06:30 PM | BLOCK 3: Deadlocks &amp; Banker&#x27;s Algorithm
+  06:30 PM - 07:30 PM | DINNER &amp; Relaxation
+  07:30 PM - 10:00 PM | BLOCK 4: Mixed Mock Test &amp; Weak-Spot Patching
+  10:00 PM            | SHUT DOWN &amp; SLEEP (Crucial for memory consolidation)
+```
+
+---
+
+### 📋 Block-by-Block Execution Plan
+
+#### 🌅 BLOCK 1: Process Synchronization (08:00 AM – 11:30 AM)
+*Focus: Race conditions, critical sections, lock implementations, and classic problems.*
+
+* **08:00 – 09:00 | Core Theory &amp; Mutexes vs. Semaphores**
+  * **Concepts:** Race conditions, Critical Section Problem (Mutual Exclusion, Progress, Bounded Waiting), Atomic Operations (`TestAndSet`), Mutexes vs. Counting/Binary Semaphores.
+  * **Active Recall Task:** On a blank sheet of paper, write out the C pseudo-code for `wait()` (P) and `signal()` (V) on a semaphore. Explain without notes why spinlocks waste CPU cycles compared to blocking locks.
+* **09:00 – 09:10 | ☕ Short Break**
+* **09:10 – 10:30 | Classic Concurrency Problems**
+  * **Concepts:** Bounded Buffer (Producer-Consumer), Readers-Writers Problem, Dining Philosophers.
+  * **Active Recall Task:** Write C code snippets using POSIX threads (`pthread_mutex_lock`, `sem_wait`) to solve the Producer-Consumer problem without looking at the reference. Verify edge cases (e.g., deadlock caused by improper semaphore ordering).
+* **10:30 – 10:40 | ☕ Short Break**
+* **10:40 – 11:30 | Quick Drill &amp; Self-Quiz**
+  * Solve 10 multiple-choice and short-answer practice questions on GeeksforGeeks/Sanfoundry regarding semaphores and mutexes.
+
+---
+
+#### ☀️ BLOCK 2: Virtual Memory &amp; Page Replacement (12:30 PM – 03:30 PM)
+*Focus: Address translation mechanics, hardware interaction, and replacement algorithms.*
+
+* **12:30 – 01:40 | Paging &amp; Address Translation**
+  * **Concepts:** Logical vs. Physical Address Space, Page Tables, TLB (Translation Lookaside Buffer) hit/miss ratios, Effective Access Time (EAT), Multi-level Paging.
+  * **Active Recall Task:** Draw a diagram from memory showing how a Virtual Address (Page Number + Offset) translates to a Physical Address (Frame Number + Offset) via the TLB and Page Table. Calculate EAT for a given TLB hit rate (e.g., 98% hit rate, 10ns TLB lookup, 100ns RAM access).
+* **01:40 – 01:50 | ☕ Short Break**
+* **01:50 – 03:00 | Page Replacement Algorithms**
+  * **Concepts:** FIFO, Optimal (OPT), Least Recently Used (LRU), Second Chance / Clock Algorithm. Belady’s Anomaly.
+  * **Active Recall Task:** Take a random reference string (e.g., `7, 0, 1, 2, 0, 3, 0, 4, 2, 3`) with 3 frames. Manually calculate the total page faults for FIFO, LRU, and OPT on paper. Explain *why* Belady’s Anomaly occurs in FIFO but not in stack-based algorithms like LRU.
+* **03:00 – 03:30 | Quick Drill**
+  * Do 2 manual page-replacement exercises from textbook end-of-chapter problems. Time yourself (10 mins max per problem).
+
+---
+
+#### 🌆 BLOCK 3: Deadlocks (04:00 PM – 06:30 PM)
+*Focus: Conditions, Resource Allocation Graphs, and matrix calculations.*
+
+* **04:00 – 04:50 | Deadlock Fundamentals &amp; Prevention**
+  * **Concepts:** 4 Necessary Coffman Conditions (Mutual Exclusion, Hold &amp; Wait, No Preemption, Circular Wait), Resource Allocation Graphs (RAG), Deadlock Prevention vs. Avoidance vs. Detection.
+  * **Active Recall Task:** List the 4 Coffman conditions from memory. For each condition, state one strategy an OS can use to break it (e.g., breaking Circular Wait by ordering resource requests numerically).
+* **04:50 – 05:00 | ☕ Short Break**
+* **05:00 – 06:10 | Banker&#x27;s Algorithm (Avoidance)**
+  * **Concepts:** Safe vs. Unsafe states, Matrices (`Allocation`, `Max`, `Need = Max - Allocation`, `Available`).
+  * **Active Recall Task:** Set up a 5-process, 3-resource matrix system on paper. Run the Safety Algorithm step-by-step:
+    1. Calculate the `Need` matrix.
+    2. Determine if the system is in a safe state and find the execution sequence (e.g., `&lt;P1, P3, P4, P0, P2&gt;`).
+    3. Evaluate if a new resource request from a process can be granted immediately.
+* **06:10 – 06:30 | Quick Drill**
+  * Complete 1 full Banker&#x27;s Algorithm problem end-to-end without checking solutions mid-way.
+
+---
+
+#### 🌙 BLOCK 4: Final Drill &amp; Active Recall Synthesis (07:30 PM – 10:00 PM)
+*Focus: Cumulative review, test simulation, and high-yield retention.*
+
+* **07:30 – 08:45 | Simulated Practice Test**
+  * Pick 5-8 actual past exam questions or textbook problems across all three topics. Solve them under timed conditions without looking at notes.
+* **08:45 – 09:00 | ☕ Short Break**
+* **09:00 – 09:45 | The &quot;Blurting&quot; Session (Final Patch-up)**
+  * Take a blank sheet of paper for each topic:
+    1. **VM:** Write the formula for Effective Access Time and LRU vs. FIFO rules.
+    2. **Synchronization:** Write a deadlock-free binary semaphore solution.
+    3. **Deadlocks:** Write the steps of the Banker&#x27;s Safety Algorithm.
+  * Check against your notes to spot final knowledge gaps.
+* **09:45 – 10:00 | Pack up &amp; Relax**
+  * Organize your tools for tomorrow. **Go to sleep by 10:30 PM.** Sleep is required to consolidate memory and avoid silly logic errors during address/matrix calculations tomorrow.</pre></details></td>
+            <td><span class="score score-low">3.0</span></td>
+            <td>The solution meets almost all requirements exceptionally well, providing a tailored, highly actionable 1-day study plan with detailed active recall prompts, specific OS resources, and scheduled breaks. However, it fails to include an explicit calculation or statement of the total estimated daily study time, violating one of the mandatory criteria.</td>
+        </tr>
+        
+        <tr>
+            <td>Intermediate student preparing for a system design interview, focusing on database sharding and caching strategies.</td>
+            <td><strong>experience:</strong> Intermediate-level software engineering student with basic knowledge of distributed systems.<br><strong>learning_goals:</strong> Pass an upcoming system design interview by mastering scalable data architectures.<br><strong>topics:</strong> Database sharding and caching strategies.</td>
+            <td>- Includes a time-blocked one-day schedule with dedicated study sessions and breaks.<br>- Covers both database sharding and caching strategies thoroughly.<br>- Provides specific recommended resources tailored to an intermediate student.</td>
+            <td><pre>Here is a compact, high-intensity **One-Day System Design Study Plan** tailored for an intermediate-level student preparing for an upcoming system design interview. 
+
+This schedule utilizes the **Feynman Technique** and **Active Recall** to maximize retention across a single 8-hour learning window.
+
+---
+
+### **Overview &amp; Strategy**
+* **Total Study Time:** 7 Hours (excluding breaks)
+* **Core Focus: ...</pre><details><summary>Show full answer (6827 chars)</summary><pre>Here is a compact, high-intensity **One-Day System Design Study Plan** tailored for an intermediate-level student preparing for an upcoming system design interview. 
+
+This schedule utilizes the **Feynman Technique** and **Active Recall** to maximize retention across a single 8-hour learning window.
+
+---
+
+### **Overview &amp; Strategy**
+* **Total Study Time:** 7 Hours (excluding breaks)
+* **Core Focus:** Caching Patterns, Database Sharding/Partitioning, and System Design Interview Integration.
+* **Target Outcome:** Ability to confidently articulate trade-offs, edge cases, and architectures involving sharded databases and distributed caches during an interview.
+
+---
+
+### **Recommended Resources**
+Before starting, bookmark or open the following targeted resources:
+1. **Books / Core Reading:**
+   * *Designing Data-Intensive Applications (DDIA)* by Martin Kleppmann (specifically Chapters 5 &amp; 6 on Partitioning and Replication).
+   * *System Design Interview – An Insider&#x27;s Guide* by Alex Xu (Volume 1: Chapter 1 &amp; Chapter 5 on Consistent Hashing).
+2. **Articles &amp; Visuals:**
+   * [ByteByteGo Blog / Visuals](https://bytebytego.com/) (Search: &quot;Caching Strategies&quot;, &quot;Consistent Hashing&quot;).
+   * AWS Whitepaper: *Database Caching Strategies using Redis*.
+3. **Interactive Tools:**
+   * **Excalidraw** or **Diagrams.net** (for drawing architecture diagrams during practice).
+
+---
+
+### **Detailed One-Day Schedule**
+
+#### **SESSION 1: Deep Dive into Distributed Caching**
+* **Time:** `08:30 AM – 10:30 AM` (2 Hours)
+* **Goal:** Master cache read/write patterns, eviction policies, and failure modes.
+
+* **Topics to Cover:**
+  * **Cache Patterns:** Cache-Aside (Lazy Loading), Write-Through, Write-Behind (Write-Back), Refresh-Ahead.
+  * **Eviction Policies:** LRU (Least Recently Used), LFU (Least Frequently Used), FIFO.
+  * **Caching Pitfalls &amp; Edge Cases:** Cache Stampede / Thundering Herd, Cache Penetration, Cache Breakdown, Hotspot keys.
+  * **Infrastructure:** Redis vs. Memcached (when to choose which).
+
+* **Recommended Study Resources:**
+  * Read: *Alex Xu - System Design Interview (Chapter 1: Caching section)*.
+  * Read: *AWS Architecture Whitepaper on Redis Caching Strategies*.
+
+* **Actionable Learning Activity (Last 20 mins):**
+  * Sketch out a diagram showing the request flow for a **Cache-Aside** strategy versus a **Write-Through** strategy. Write down 2 pros and cons for each.
+
+---
+
+#### **☕ Morning Break**
+* **Time:** `10:30 AM – 10:45 AM` (15 Minutes)
+* *Step away from screens. Grab coffee/water.*
+
+---
+
+#### **SESSION 2: Database Sharding &amp; Partitioning**
+* **Time:** `10:45 AM – 12:45 PM` (2 Hours)
+* **Goal:** Understand how to horizontally scale data tier and resolve common sharding bottlenecks.
+
+* **Topics to Cover:**
+  * **Horizontal vs. Vertical Scaling:** When to move from read-replicas to sharding.
+  * **Partitioning Strategies:** Key/Hash-based, Range-based, Directory-based.
+  * **Consistent Hashing:** How ring hashing works, virtual nodes, and why it prevents massive data movement during rebalancing.
+  * **Sharding Challenges:** Cross-shard JOINs, global secondary indexes, distributed transactions (2PC, Saga pattern overview), auto-increment key collisions.
+
+* **Recommended Study Resources:**
+  * Read: *Designing Data-Intensive Applications (DDIA) – Chapter 6: Partitioning*.
+  * Read: *Alex Xu - Chapter 5: Design Consistent Hashing*.
+
+* **Actionable Learning Activity (Last 20 mins):**
+  * Pick a **Shard Key** for an e-commerce platform (e.g., `user_id` vs. `order_id`). Write down the trade-offs of both options for read-heavy vs. write-heavy scenarios.
+
+---
+
+#### **🍽️ Lunch &amp; Mental Reset**
+* **Time:** `12:45 PM – 01:45 PM` (60 Minutes)
+* *Eat a balanced meal, go for a walk. Do not study during this hour to avoid burnout.*
+
+---
+
+#### **SESSION 3: Integration &amp; Interview Architecture Practice**
+* **Time:** `01:45 PM – 03:45 PM` (2 Hours)
+* **Goal:** Combine caching and sharding concepts into end-to-end system designs.
+
+* **Topics to Cover:**
+  * Architecting a read-heavy system (e.g., News Feed / Twitter).
+  * Architecting a write-heavy system (e.g., URL Shortener / Metrics Collection).
+  * Data flow: Client → Load Balancer → API Gateway → Application Service → Cache → Sharded Database.
+
+* **Recommended Study Resources:**
+  * Watch/Study: High-level architecture walkthroughs on *ByteByteGo* or *SystemDesignInterview (YouTube)*.
+
+* **Actionable Learning Activity (Mock Interview Simulation):**
+  * Spend **45 minutes** using *Excalidraw* to design **&quot;A High-Throughput E-Commerce Product Catalog&quot;**:
+    * Show how Redis caches popular products.
+    * Show how the DB is sharded by `category_id` or `product_id`.
+    * Address what happens if a cache node dies or a shard reaches capacity.
+
+---
+
+#### **☕ Afternoon Break**
+* **Time:** `03:45 PM – 04:00 PM` (15 Minutes)
+* *Quick stretch and hydration.*
+
+---
+
+#### **SESSION 4: Rapid-Fire Trade-offs &amp; Active Recall**
+* **Time:** `04:00 PM – 05:00 PM` (1 Hour)
+* **Goal:** Verbalize concepts cleanly—simulating the actual interview dialogue.
+
+* **Topics to Cover / Self-Quiz Prompts:**
+  1. *&quot;How do you handle a hot key in Redis during a live event?&quot;* (Answer out loud: local in-memory cache, read replicas, key prefixing).
+  2. *&quot;What is the main drawback of range-based sharding?&quot;* (Answer out loud: hotspot shards on sequential data like timestamps).
+  3. *&quot;Explain the difference between Cache-Aside and Write-Through.&quot;*
+  4. *&quot;Why do we need Virtual Nodes in Consistent Hashing?&quot;*
+
+* **Recommended Study Activity:**
+  * **The Rubber Duck Method:** Answer the questions above out loud as if explaining them to an interviewer. Record your answer on your phone and listen back to check for clarity, brevity, and correct technical terminology.
+
+---
+
+#### **SESSION 5: Final Review &amp; One-Page Cheat Sheet**
+* **Time:** `05:00 PM – 05:30 PM` (30 Minutes)
+* **Goal:** Consolidate knowledge for quick review before interview day.
+
+* **Activity:**
+  * Create a 1-page summary sheet containing:
+    * 4 Caching Patterns + 1-sentence description each.
+    * 3 Sharding Strategies + primary drawback of each.
+    * Key metrics to ask about in interviews (Read vs. Write ratio, Latency requirements, SLA/Availability targets).
+
+---
+
+### **Retention &amp; Interview Tips for the Day**
+* **Focus on &quot;Why&quot;, Not Just &quot;What&quot;:** System design interviewers care more about *why* you chose Redis Write-Through over Cache-Aside than whether you know the Redis CLI syntax.
+* **Quantify Bottlenecks:** Practice saying things like, *&quot;To prevent a cache stampede when the cache expires, I would implement a distributed lock or use background asynchronous refreshing.&quot;*
+* **Rest Well:** Stop studying at 5:30 PM. A rested brain performs significantly better in dynamic system design discussions than an over-caffeinated, exhausted one.</pre></details></td>
+            <td><span class="score score-high">10.0</span></td>
+            <td>The solution perfectly meets all task constraints, solution criteria, and mandatory guidelines. It provides a highly tailored, concise, yet detailed one-day study plan with specific resources, timing, topics, and break allocations.</td>
+        </tr>
+        
+        <tr>
+            <td>Complete beginner who wants to write their first working Python programs in a single day.</td>
+            <td><strong>experience:</strong> Complete beginner with no programming experience.<br><strong>learning_goals:</strong> Be able to write small working Python programs by the end of the day.<br><strong>topics:</strong> Variables, conditionals, loops, and functions in Python.</td>
+            <td>- Provides a time-blocked one-day schedule that starts from absolute basics and builds up gradually.<br>- Includes hands-on coding practice or small exercises in most study sessions, not only reading or watching.<br>- Recommends beginner-friendly resources and includes breaks.</td>
+            <td><pre>Here is a compact, highly structured 1-day intensive study plan designed specifically for a total beginner. It incorporates active learning (writing code immediately), clear breaks to prevent cognitive fatigue, and a final project to synthesize everything learned.
+
+---
+
+### **Recommended Resources (Zero-Setup &amp; Beginner-Friendly)**
+Before starting, open these free tools in your browser:
+* **Code E ...</pre><details><summary>Show full answer (4360 chars)</summary><pre>Here is a compact, highly structured 1-day intensive study plan designed specifically for a total beginner. It incorporates active learning (writing code immediately), clear breaks to prevent cognitive fatigue, and a final project to synthesize everything learned.
+
+---
+
+### **Recommended Resources (Zero-Setup &amp; Beginner-Friendly)**
+Before starting, open these free tools in your browser:
+* **Code Editor (No installation required):** [Google Colab](https://colab.research.google.com/) or [Replit](https://replit.com/) (allows you to write and run Python code instantly).
+* **Reference Guide:** [W3Schools Python Tutorial](https://www.w3schools.com/python/) (fast, searchable syntax reference).
+* **Interactive Learning:** [FutureCoder](https://futurecoder.io/) or [Python for Beginners (freeCodeCamp on YouTube)](https://www.youtube.com/watch?v=rfscVS0vtbw).
+
+---
+
+### **One-Day Intensive Study Schedule**
+
+#### **09:00 AM – 09:30 AM | Environment &amp; Setup**
+* **Focus:** Environment setup &amp; First Line of Code.
+* **Topics:** Running Python code, using `print()`, basic syntax rules.
+* **Action:** Open Google Colab, write `print(&quot;Hello, World!&quot;)`, and hit run. 
+
+---
+
+#### **09:30 AM – 10:45 AM | Session 1: Variables &amp; Data Types (75 min)**
+* **Topics:**
+  * Storing data in variables (`x = 5`, `name = &quot;Alex&quot;`).
+  * Data types: Strings (text), Integers (whole numbers), Floats (decimals), Booleans (`True`/`False`).
+  * Getting user input with `input()` and converting data types (`int()`, `str()`).
+* **Mini-Practice (20 min):** Build a &quot;Greeting &amp; Age Calculator&quot; program that asks for the user’s name and birth year, then prints how old they will be this year.
+
+---
+
+#### **10:45 AM – 11:00 AM | Morning Break (15 min)**
+* *Step away from the screen, stretch, and hydrate.*
+
+---
+
+#### **11:00 AM – 12:30 PM | Session 2: Conditionals &amp; Logic (90 min)**
+* **Topics:**
+  * Making decisions with `if`, `elif`, and `else`.
+  * Comparison operators: `==` (equal to), `!=` (not equal), `&gt;`, `&lt;`, `&gt;=`, `&lt;=`.
+  * Combining conditions with `and`, `or`, and `not`.
+* **Mini-Practice (30 min):** Build a &quot;Grade Calculator&quot; or &quot;Ticket Price Calculator&quot; (e.g., if age &lt; 12, ticket is $5; if age &gt;= 65, ticket is $7; otherwise, $10).
+
+---
+
+#### **12:30 PM – 01:30 PM | Lunch Break (60 min)**
+* *Rest your brain fully to consolidate morning learnings.*
+
+---
+
+#### **01:30 PM – 03:00 PM | Session 3: Loops &amp; Repetition (90 min)**
+* **Topics:**
+  * `for` loops (repeating a specific number of times using `range()`).
+  * `while` loops (repeating until a condition changes).
+  * Loop control: `break` (exit early) and `continue` (skip step).
+* **Mini-Practice (30 min):** Build a &quot;Guessing Game&quot; where the program asks the user to guess a secret number and keeps looping until they get it right.
+
+---
+
+#### **03:00 PM – 03:15 PM | Afternoon Break (15 min)**
+* *Quick walk or coffee break.*
+
+---
+
+#### **03:15 PM – 04:15 PM | Session 4: Functions &amp; Code Reusability (60 min)**
+* **Topics:**
+  * Defining functions using `def function_name():`.
+  * Passing inputs to functions (Parameters/Arguments).
+  * Getting values back using `return`.
+* **Mini-Practice (20 min):** Write a function called `calculate_tip(bill_amount, tip_percentage)` that returns the final total bill.
+
+---
+
+#### **04:15 PM – 05:30 PM | Session 5: Capstone Project (75 min)**
+* **Goal:** Synthesize all four concepts into one working program.
+* **Project Option: &quot;Interactive Text Adventure / Quiz Game&quot;**
+  * **Must include:**
+    1. **Variables** to store player score and names.
+    2. **Functions** to run individual game questions or rounds.
+    3. **Conditionals** to check if answers are correct.
+    4. **Loops** to let the user replay the game or attempt questions again.
+* **Action:** Build it independently. Search W3Schools or documentation if you get stuck on syntax!
+
+---
+
+### **Retention &amp; Learning Strategies for Beginners**
+1. **Never Copy-Paste:** Manually type out every line of code. Typing builds muscle memory and helps you spot syntax errors (like missing colons or parentheses).
+2. **Embrace Errors:** When Python throws a red error message, read the bottom line. It usually tells you exact line numbers and what went wrong (e.g., `SyntaxError`, `TypeError`).
+3. **Comment Your Code:** Use `#` to write notes above your code explaining what each section does in plain English.</pre></details></td>
+            <td><span class="score score-low">3.0</span></td>
+            <td>The solution meets all main solution criteria well by providing a structured schedule, beginner resources, hands-on mini projects, and breaks. However, it violates one of the mandatory criteria by omitting an explicit estimated total daily study time (e.g., stating &#x27;Total Time: 8.5 hours&#x27; or &#x27;6.75 hours of active study&#x27;).</td>
+        </tr>
+        
+        <tr>
+            <td>Experienced backend engineer who needs to learn Kubernetes fundamentals in one day for a new project.</td>
+            <td><strong>experience:</strong> Advanced backend engineer comfortable with Docker and Linux, no Kubernetes experience.<br><strong>learning_goals:</strong> Understand core Kubernetes concepts well enough to deploy and expose a simple service tomorrow.<br><strong>topics:</strong> Pods, Deployments, Services, and basic kubectl usage.</td>
+            <td>- Provides a time-blocked one-day schedule covering Pods, Deployments, Services, and kubectl.<br>- Takes the student&#x27;s Docker and Linux background into account instead of re-teaching basics.<br>- Includes at least one hands-on lab or exercise and recommends specific resources.</td>
+            <td><pre>Here is a compact, high-yield **1-day study plan** tailored for an advanced backend engineer. Since you already understand Linux namespaces, cgroups, and Docker networking/containers, this plan bypasses beginner container theory and leverages direct mental mappings (e.g., *Pod = Shared Network/IPC Namespace*, *Deployment = Process Manager + Controller Loop*, *Service = Virtual IP / iptables proxy* ...</pre><details><summary>Show full answer (5375 chars)</summary><pre>Here is a compact, high-yield **1-day study plan** tailored for an advanced backend engineer. Since you already understand Linux namespaces, cgroups, and Docker networking/containers, this plan bypasses beginner container theory and leverages direct mental mappings (e.g., *Pod = Shared Network/IPC Namespace*, *Deployment = Process Manager + Controller Loop*, *Service = Virtual IP / iptables proxy*).
+
+---
+
+### **Day Overview**
+* **Total Time:** ~5.5 Hours (3.5 hours focused study/hands-on, 1 hour capstone lab, 1 hour breaks)
+* **Prerequisite Setup:** Install `kind` (Kubernetes in Docker) or `minikube`, along with `kubectl` on your machine before starting.
+
+---
+
+### **Schedule &amp; Modules**
+
+#### **09:00 AM – 10:00 AM | Session 1: Architecture &amp; Pods**
+* **Duration:** 60 mins
+* **Docker/Linux Mental Model:** 
+  * A **Pod** is not a container; it is a set of Linux namespaces (net, IPC, UTS) and cgroups shared among one or more containers (the &quot;pause&quot; container holds the network namespace).
+* **Topics:**
+  * Control Plane (API Server, etcd, Scheduler) vs. Worker Nodes (kubelet, kube-proxy).
+  * Pod lifecycle, multi-container pods (sidecar pattern), Pod spec.
+* **Basic `kubectl` Commands:**
+  * `kubectl run nginx --image=nginx` (Imperative pod creation)
+  * `kubectl get pods`, `kubectl describe pod &lt;name&gt;`, `kubectl logs &lt;name&gt;`
+* **Recommended Resource:** 
+  * [Kubernetes Official Docs: Pods Concepts](https://kubernetes.io/docs/concepts/workloads/pods/) *(Read only the concept overview; skip basic container theory)*.
+
+---
+
+#### **10:00 AM – 10:15 AM | Morning Break (15 mins)**
+
+---
+
+#### **10:15 AM – 11:30 AM | Session 2: Workloads &amp; Declarative State (Deployments)**
+* **Duration:** 75 mins
+* **Docker/Linux Mental Model:** 
+  * A **Deployment** manages ReplicaSets, which manage Pods. Think of it as a declarative process manager (like systemd + Docker Compose combined) enforcing a desired state loop.
+* **Topics:**
+  * Declarative YAML vs. Imperative CLI (`kubectl apply -f`).
+  * Replicas, selectors, labels (`app: my-backend`).
+  * Rolling updates and rollbacks.
+* **Hands-On Practice:**
+  1. Write a `deployment.yaml` for a simple HTTP service (e.g., `hashicorp/http-echo` or `nginx`).
+  2. Deploy it: `kubectl apply -f deployment.yaml`.
+  3. Scale it: `kubectl scale deployment my-app --replicas=3`.
+  4. Perform a rolling update by changing the container image version.
+* **Recommended Resource:**
+  * [Kubernetes by Example: Deployments](https://kubernetesbyexample.com/deployments/)
+
+---
+
+#### **11:30 AM – 12:30 PM | Lunch &amp; Mental Reset (60 mins)**
+
+---
+
+#### **12:30 PM – 01:45 PM | Session 3: Networking &amp; Exposure (Services)**
+* **Duration:** 75 mins
+* **Docker/Linux Mental Model:** 
+  * Pod IPs are ephemeral. A **Service** is a stable virtual IP (VIP) backed by `iptables` or `IPVS` rules managed by `kube-proxy`, performing L4 load balancing across pods matching a label selector.
+* **Topics:**
+  * **ClusterIP:** Internal-only VIP (default).
+  * **NodePort:** Exposes service on a static port across all node IPs.
+  * **LoadBalancer:** Integrates with cloud providers to provision an external IP.
+  * Internal DNS discovery (`&lt;service-name&gt;.&lt;namespace&gt;.svc.cluster.local`).
+* **Hands-On Practice:**
+  1. Write a `service.yaml` (ClusterIP &amp; NodePort) linking to your deployment via `selector`.
+  2. Test local access using `kubectl port-forward svc/my-service 8080:80`.
+  3. Inspect endpoints: `kubectl get endpoints`.
+* **Recommended Resource:**
+  * [Kubernetes Official Docs: Services](https://kubernetes.io/docs/concepts/services-networking/service/)
+
+---
+
+#### **01:45 PM – 02:00 PM | Afternoon Break (15 mins)**
+
+---
+
+#### **02:00 PM – 03:00 PM | Session 4: Capstone Lab &amp; Debugging Workflow**
+* **Duration:** 60 mins
+* **Goal:** Put it all together by building a minimal deployment pipeline locally and mastering essential troubleshooting tools.
+* **Task:**
+  1. Create a `manifest.yaml` containing both a **Deployment** (2 replicas of an API) and a **Service** (exposing it).
+  2. Apply the manifest in one command: `kubectl apply -f manifest.yaml`.
+  3. Intentionally introduce a bug (e.g., wrong container port or bad image tag like `nginx:invalidtag`).
+  4. Practice key debugging commands:
+     * `kubectl get pods` (Look for `CrashLoopBackOff` or `ImagePullBackOff`)
+     * `kubectl describe pod &lt;pod-name&gt;` (Check **Events** at the bottom)
+     * `kubectl logs &lt;pod-name&gt; -c &lt;container-name&gt;`
+     * `kubectl exec -it &lt;pod-name&gt; -- /bin/sh` (Inspect running environment)
+
+---
+
+### **Recommended Quick Reference Cheat-Sheet**
+
+Keep these open during your study session tomorrow:
+
+* **Official Docs:** [kubectl Cheat Sheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
+* **Interactive Sandbox (if local setup fails):** [Killercoda Kubernetes Playground](https://killercoda.com/playgrounds/scenario/kubernetes)
+
+### **Key Takeaways for Tomorrow&#x27;s Task**
+1. **Labels link everything:** A Service finds Pods using `spec.selector`, which matches a Pod&#x27;s `metadata.labels`.
+2. **Ports mapping:** `spec.ports[].port` is the Service&#x27;s port; `targetPort` is the port your app listens on inside the container.
+3. **Imperative generation:** Use `kubectl create deployment my-app --image=nginx --dry-run=client -o yaml &gt; deployment.yaml` to instantly generate boilerplate YAML files instead of writing them from scratch.</pre></details></td>
+            <td><span class="score score-high">10.0</span></td>
+            <td>The solution perfectly meets all solution criteria and additional mandatory requirements. It provides a compact, highly tailored study plan suitable for an advanced backend engineer learning Kubernetes.</td>
+        </tr>
+        
+        <tr>
+            <td>Student with only four hours available and a topic list that is too broad for the time, requiring prioritization.</td>
+            <td><strong>experience:</strong> Intermediate student with some machine learning coursework.<br><strong>learning_goals:</strong> Get a solid overview before a team meeting using only four hours of study time.<br><strong>topics:</strong> Linear regression, decision trees, neural networks, clustering, reinforcement learning, and model evaluation.</td>
+            <td>- Total scheduled study time does not exceed about four hours.<br>- Prioritizes topics or states clearly which topics are skipped or only skimmed, because all six cannot be covered in depth.<br>- Includes at least one short break and recommends specific resources.</td>
+            <td><pre>Here is a compact, 4-hour study plan tailored for an intermediate software engineering student. This schedule is designed for fast-paced recall, high retention, and system-level trade-off analysis so you can confidently contribute to your team meeting.
+
+---
+
+### **Overview &amp; Strategy**
+* **Total Duration:** 4 Hours (including breaks)
+* **Approach:** High-level intuition over mathematical proofs. F ...</pre><details><summary>Show full answer (5466 chars)</summary><pre>Here is a compact, 4-hour study plan tailored for an intermediate software engineering student. This schedule is designed for fast-paced recall, high retention, and system-level trade-off analysis so you can confidently contribute to your team meeting.
+
+---
+
+### **Overview &amp; Strategy**
+* **Total Duration:** 4 Hours (including breaks)
+* **Approach:** High-level intuition over mathematical proofs. Focus on **model selection, hyperparameter trade-offs, performance metrics, and implementation considerations** relevant to software architecture.
+
+---
+
+### **Schedule &amp; Study Plan**
+
+#### **Block 1: Supervised Foundations (Linear Regression &amp; Decision Trees)**
+⏱ **Time:** 00:00 – 00:50 (50 mins)
+
+* **Topics Covered:**
+  * **Linear Regression:** Ordinary Least Squares (OLS), cost functions (MSE), L1 (Lasso) vs. L2 (Ridge) regularization to prevent overfitting.
+  * **Decision Trees:** Feature splits (Gini Impurity vs. Entropy), tree depth, overfitting controls, and ensemble concepts (Random Forests, Gradient Boosted Trees).
+* **Software Engineering Angle:** Interpretability vs. latency trade-offs; when to pick a simple linear model over a complex tree ensemble.
+* **Recommended Resources:**
+  * [StatQuest: Linear Regression &amp; Ridge/Lasso](https://www.youtube.com/@statquest) *(1.5x speed)*
+  * [Scikit-Learn User Guide: Decision Trees](https://scikit-learn.org/stable/modules/tree.html) *(Focus on &quot;Complexity&quot; section)*
+
+---
+
+⏸ **BREAK:** 00:50 – 01:00 (10 mins) — *Step away from the screen; let concepts consolidate.*
+
+---
+
+#### **Block 2: Deep Learning Essentials (Neural Networks)**
+⏱ **Time:** 01:00 – 01:50 (50 mins)
+
+* **Topics Covered:**
+  * **Architecture:** Perceptron, multilayer perceptrons (MLP), layers (input, hidden, output).
+  * **Mechanics:** Forward pass, Activation Functions (ReLU, Softmax, Sigmoid), Backpropagation, and Gradient Descent optimizers (Adam, SGD).
+  * **Loss Functions:** Cross-Entropy vs. Mean Squared Error.
+* **Software Engineering Angle:** Training cost, matrix multiplication scale, GPU usage, and when *not* to use a neural network (e.g., small tabular datasets).
+* **Recommended Resources:**
+  * [Jay Alammar: Visualizing Neural Network Building Blocks](https://jalammar.github.io/)
+  * [3Blue1Brown: Neural Networks Chapter 1 &amp; 2](https://www.3blue1brown.com/topics/neural-networks) *(Fast recap)*
+
+---
+
+⏸ **BREAK:** 01:50 – 02:00 (10 mins) — *Hydrate, stretch.*
+
+---
+
+#### **Block 3: Unsupervised &amp; Sequential Learning (Clustering &amp; RL)**
+⏱ **Time:** 02:00 – 02:50 (50 mins)
+
+* **Topics Covered:**
+  * **Clustering:** $K$-Means (centroid-based, choosing $K$ via Elbow Method), DBSCAN (density-based, handling noise/outliers), and Hierarchical Clustering.
+  * **Reinforcement Learning (RL):** Markov Decision Processes (MDP), State-Action-Reward-State-Action loops, Exploration vs. Exploitation, Q-Learning high-level concepts.
+* **Software Engineering Angle:** Unsupervised feature extraction/user segmentation vs. state-driven policy optimization (automation/game-loops).
+* **Recommended Resources:**
+  * [Google ML Crash Course: Clustering](https://developers.google.com/machine-learning/clustering)
+  * [OpenAI Spinning Up: Key Concepts in RL](https://spinningup.openai.com/en/latest/user/concepts.html) *(Read the high-level definitions only)*
+
+---
+
+⏸ **BREAK:** 02:50 – 03:00 (10 mins) — *Quick mental reset.*
+
+---
+
+#### **Block 4: Model Evaluation &amp; Practical Metrics**
+⏱ **Time:** 03:00 – 03:40 (40 mins)
+
+* **Topics Covered:**
+  * **Classification Metrics:** Confusion Matrix, Precision, Recall, $F_1$-Score, ROC-AUC curve.
+  * **Regression Metrics:** MSE, RMSE, MAE, $R^2$ score.
+  * **Validation Techniques:** Train/Validation/Test splits, $K$-Fold Cross-Validation, Bias-Variance Trade-off, Data Leakage.
+* **Software Engineering Angle:** Aligning metrics with business targets (e.g., minimizing False Negatives in fraud detection vs. False Positives in spam filters).
+* **Recommended Resources:**
+  * [Scikit-Learn Guide: Model Evaluation](https://scikit-learn.org/stable/modules/model_evaluation.html)
+
+---
+
+#### **Block 5: Synthesis &amp; Team Meeting Prep**
+⏱ **Time:** 03:40 – 04:00 (20 mins)
+
+* **Activity:** Create a single-page **&quot;Algorithm Choice Matrix&quot;** to take into your meeting:
+
+| Problem Type | Candidate Models | Evaluation Metrics | Key Latency/Data Trade-offs |
+| :--- | :--- | :--- | :--- |
+| **Tabular / Baseline** | Linear Regression, Decision Trees | MSE, $R^2$, Precision/Recall | Fast training/inference, highly interpretable. |
+| **Complex / Unstructured** | Neural Networks | Cross-Entropy, $F_1$-Score | High computational cost, requires large data. |
+| **Grouping / Segmentation**| $K$-Means, DBSCAN | Silhouette Score, Inertia | Unsupervised, sensitive to scaling and outliers. |
+| **Sequential Decisioning** | Q-Learning / Deep Q-Nets | Cumulative Reward | Hard to simulate environments; long convergence. |
+
+---
+
+### **Tips for Max Retention During the 4 Hours**
+1. **Focus on Code API Mental Models:** As a software engineer, think of models as black-box objects with `fit()`, `predict()`, and `evaluate()` methods. focus on *inputs*, *hyperparameters*, and *outputs*.
+2. **Active Recall:** Spend the last 5 minutes of each block explaining the topic out loud to yourself without looking at notes.
+3. **Meeting Readiness:** Frame your knowledge around questions your team might ask, such as: *&quot;Why pick X model over Y?&quot;* or *&quot;How do we measure success for this feature?&quot;*</pre></details></td>
+            <td><span class="score score-high">10.0</span></td>
+            <td>The solution meets all solution criteria and mandatory evaluation requirements perfectly. It provides a detailed, tailored, and well-structured study plan fitting strictly within the 4-hour constraints.</td>
+        </tr>
+        
+        <tr>
+            <td>Intermediate student preparing for coding interviews, focusing on arrays, hash maps, and the two-pointer technique.</td>
+            <td><strong>experience:</strong> Intermediate student who knows basic data structures but struggles to solve problems under time pressure.<br><strong>learning_goals:</strong> Improve speed and accuracy on easy-to-medium coding interview problems in one day.<br><strong>topics:</strong> Arrays, hash maps, and the two-pointer technique.</td>
+            <td>- Provides a time-blocked one-day schedule covering arrays, hash maps, and two pointers.<br>- Includes timed practice problems, not only reading about concepts.<br>- Recommends specific practice resources or problem sets and includes breaks.</td>
+            <td><pre>Here is a compact, high-intensity **1-Day Study Plan** designed to improve your problem-solving speed, pattern recognition, and performance under time pressure for **Arrays, Hash Maps, and Two Pointers**.
+
+---
+
+### **Recommended Resources**
+* **Pattern Visualizations &amp; Explanations:** [NeetCode.io](https://neetcode.io/) (free roadmap &amp; short video explanations)
+* **Practice Platform:** [LeetCode]( ...</pre><details><summary>Show full answer (4988 chars)</summary><pre>Here is a compact, high-intensity **1-Day Study Plan** designed to improve your problem-solving speed, pattern recognition, and performance under time pressure for **Arrays, Hash Maps, and Two Pointers**.
+
+---
+
+### **Recommended Resources**
+* **Pattern Visualizations &amp; Explanations:** [NeetCode.io](https://neetcode.io/) (free roadmap &amp; short video explanations)
+* **Practice Platform:** [LeetCode](https://leetcode.com/) (use the built-in timer feature)
+* **Curated List Focus:** Grind75 / NeetCode 150 (filtered for your 3 topics)
+
+---
+
+### **The &quot;Under Pressure&quot; Framework**
+To improve speed, use this strict **20-Minute Protocol** for every problem today:
+1. **0:00 – 5:00 (Understand &amp; Plan):** Read out loud, write 2 input/output test cases, state your approach and time/space complexity before typing code.
+2. **5:00 – 15:00 (Code):** Write the solution. Do not optimize prematurely.
+3. **15:00 – 20:00 (Dry Run &amp; Test):** Trace your code manually line-by-line with an example. Fix edge cases before submitting.
+4. *If stuck at 10 minutes, look at a high-level hint immediately.* (Today is about pattern speed, not struggling for hours).
+
+---
+
+### **Schedule &amp; Master Plan**
+
+#### **08:30 AM – 09:00 AM | Warm-up &amp; Strategy**
+* **Focus:** Mental prep and framework setting.
+* **Activity:** Read through the 20-Minute Protocol. Set up your coding environment (ideally use LeetCode&#x27;s built-in editor to simulate real test conditions).
+
+---
+
+#### **09:00 AM – 10:30 AM | Block 1: Hash Maps &amp; Arrays (Speed &amp; Lookups)**
+* **Focus:** $O(1)$ lookups, space vs. time trade-offs, frequency counting.
+* **Practice Session (Strictly Timed):**
+  1. **Two Sum** *(Easy)* – Focus on solving in &lt; 10 mins using a Hash Map.
+  2. **Contains Duplicate** *(Easy)* – Focus on clean, concise code in &lt; 8 mins.
+  3. **Valid Anagram** *(Easy)* – Focus on frequency array/hash map implementation in &lt; 12 mins.
+* **Review (15 mins):** Watch NeetCode explanations for any problem where you exceeded 15 minutes. Note down *why* you were delayed.
+
+---
+
+#### **10:30 AM – 10:45 AM | BREAK (15 mins)**
+* *Step away from the screen, stretch, and hydrate.*
+
+---
+
+#### **10:45 AM – 12:15 PM | Block 2: Two-Pointer Technique (Pattern Mastery)**
+* **Focus:** Converging pointers (opposite ends) and same-direction pointers.
+* **Practice Session (Strictly Timed):**
+  1. **Valid Palindrome** *(Easy)* – Left/Right pointers moving inward (Goal: 10 mins).
+  2. **Two Sum II - Input Array Is Sorted** *(Medium)* – Two pointers on a sorted array (Goal: 15 mins).
+  3. **Remove Duplicates from Sorted Array** *(Easy)* – Fast/Slow pointer pattern (Goal: 12 mins).
+* **Review (15 mins):** Compare your pointer movement logic with optimal solutions.
+
+---
+
+#### **12:15 PM – 01:15 PM | LUNCH BREAK (60 mins)**
+* *Complete mental reset. Avoid studying during this hour to prevent cognitive fatigue.*
+
+---
+
+#### **01:15 PM – 03:15 PM | Block 3: Combined Patterns (Medium Problems)**
+* **Focus:** Combining Hash Maps with Two Pointers / Sliding Window concepts under pressure.
+* **Practice Session:**
+  1. **3Sum** *(Medium - Two Pointers)* – Time limit: 25 mins.
+  2. **Container With Most Water** *(Medium - Two Pointers)* – Time limit: 20 mins.
+  3. **Group Anagrams** *(Medium - Hash Maps)* – Time limit: 20 mins.
+* **Review &amp; Deep Dive (25 mins):** 
+  * Analyze where your bottlenecks occurred: Was it coming up with the algorithm, syntax errors, or handling edge cases?
+
+---
+
+#### **03:15 PM – 03:30 PM | BREAK (15 mins)**
+
+---
+
+#### **03:30 PM – 05:00 PM | Block 4: Timed Mock Sprint (Simulated Pressure)**
+* **Goal:** Replicate real test conditions. Set a global timer for 75 minutes to complete 3 unseen/unrehearsed problems back-to-back. Do not check solutions until all 3 are finished.
+* **Mock Set:**
+  1. **Sort Colors** *(Medium - Two Pointers / Dutch National Flag)*
+  2. **Top K Frequent Elements** *(Medium - Hash Maps / Buckets)*
+  3. **Product of Array Except Self** *(Medium - Prefix/Suffix Arrays)*
+
+---
+
+#### **05:00 PM – 05:45 PM | Review &amp; Error Log Construction**
+* **Focus:** Retention and speed optimization strategy.
+* **Activity:** Create a &quot;Mistake Cheat Sheet&quot; with three columns:
+  1. **Problem / Pattern**
+  2. **Where I lost time** (e.g., *forgot edge case for empty array*, *took too long to realize array was sorted*)
+  3. **Trigger / Pattern Rule** (e.g., *&quot;If target sum on sorted array $\rightarrow$ Use Two Pointers from ends&quot;*).
+
+---
+
+### **3 Quick Rules for Managing Time Pressure Today**
+1. **Talk Out Loud:** If you get stuck, explain the problem out loud to yourself. It forces your brain to structure thoughts faster.
+2. **Don&#x27;t Code Instantly:** Spending 3–4 minutes planning on paper saves 10+ minutes of frantic debugging later.
+3. **Recognize Triggers:**
+   * Array is **sorted** $\rightarrow$ Think **Two Pointers**.
+   * Need $O(1)$ lookup for a **pair/complement** $\rightarrow$ Think **Hash Map**.
+   * Counting **frequencies** $\rightarrow$ Think **Hash Map / Array Map**.</pre></details></td>
+            <td><span class="score score-low">3.0</span></td>
+            <td>The solution meets most of the task requirements and provides a well-structured study plan. However, it violates a mandatory requirement because it does not include an explicit total estimated daily study time sum/total.</td>
+        </tr>
+        
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gemini Prompt Evaluation Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.5; margin: 24px; color: #333; }
+        .summary { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+        .stat { background: #f1f3f5; padding: 14px 18px; min-width: 150px; }
+        .value { display: block; font-size: 1.4rem; font-weight: bold; margin-top: 5px; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+        th { background: #343a40; color: white; }
+        pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+        .score { display: inline-block; padding: 4px 8px; font-weight: bold; }
+        .score-high { background: #d8f3dc; color: #1b5e20; }
+        .score-medium { background: #fff3cd; color: #795548; }
+        .score-low { background: #f8d7da; color: #842029; }
+    </style>
+</head>
+<body>
+    <h1>Gemini Prompt Evaluation Report</h1>
+    <section class="summary">
+        <div class="stat">Total test cases<span class="value">1</span></div>
+        <div class="stat">Average score<span class="value">2.0 / 10</span></div>
+        <div class="stat">Pass rate (score >= 7)<span class="value">0.0%</span></div>
+    </section>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th><th>Prompt inputs</th><th>Solution criteria</th>
+                    <th>Output</th><th>Score</th><th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>Intermediate student cramming for an Operating Systems midterm on Virtual Memory, Deadlocks, and Process Synchronization, requiring an intense study schedule with active recall breaks.</td>
+            <td><strong>experience:</strong> Intermediate undergraduate computer science student with basic C programming and OS fundamentals knowledge.<br><strong>learning_goals:</strong> Cram for an Operating Systems midterm tomorrow using an intense, high-retention one-day schedule with active recall techniques.<br><strong>topics:</strong> Virtual Memory (paging, page replacement algorithms), Deadlocks (Banker&#x27;s algorithm, detection/prevention), and Process Synchronization (semaphores, mutexes, classic concurrency problems).</td>
+            <td>- Provides a compact, time-blocked 1-day study schedule covering Virtual Memory, Deadlocks, and Process Synchronization.<br>- Explicitly incorporates active recall prompts or self-testing exercises during study blocks or breaks.<br>- Includes designated rest breaks and recommends specific study resources suitable for Operating Systems topics.</td>
+            <td><pre>Here is a compact, high-retention **1-Day Emergency Study Plan** tailored for an intermediate CS student cramming for an Operating Systems midterm. 
+
+This plan leverages **Active Recall**, **Blurting**, and **Worked Problem Tracing** (essential for OS math and algorithm questions) to maximize retention in minimum time.
+
+---
+
+### ⏱️ Master Schedule Overview
+* **Total Study Time:** ~9.5 hours | **Total Rest/Breaks:** 3.5 hours
+* **Methodology:** 50/10 Pomodoro (50 min deep study + 10 min hard break).
+
+---
+
+### 📅 Hourly Schedule &amp; Tactical Breakdown
+
+#### **SESSION 1: Process Synchronization &amp; Concurrency**
+* **Time:** 08:00 – 11:30 (3.5 hours)
+* **Goal:** Master core synchronization primitives and C code implementations.
+
+| Time | Target Focus | Active Recall Method |
+| :--- | :--- | :--- |
+| **08:00 - 08:50** | **Fundamentals:** Race conditions, Critical Section problem requirements (Mutual Exclusion, Progress, Bounded Waiting), Mutexes vs. Semaphores. | **Blurting:** Take a blank piece of paper and draw/write everything you know about binary vs. counting semaphores and mutexes without looking at notes. Check notes and correct mistakes in red. |
+| **08:50 - 09:00** | *Break* | Hydrate, step away from screens. |
+| **09:00 - 09:50** | **Classic Problems (Part 1):** Producer-Consumer (Bounded Buffer) &amp; Readers-Writers problem. | **Code Writing from Memory:** Write pseudo-C code for Producer-Consumer using POSIX threads (`pthread_mutex_t`, `sem_t`, `sem_wait`, `sem_post`). Do not copy-paste. |
+| **09:50 - 10:00** | *Break* | Light stretch/movement. |
+| **10:00 - 10:50** | **Classic Problems (Part 2):** Dining Philosophers (Deadlock vs. Starvation solutions). | **Feynman Technique:** Verbally explain to an imaginary peer why naive code causes deadlock in Dining Philosophers, and how asymmetric pickup solves it. |
+| **10:50 - 11:30** | **Synchronization Self-Quiz** | Solve 3 past midterm logic questions or textbook end-of-chapter conceptual questions. |
+
+---
+
+#### 🍽️ **LUNCH BREAK:** 11:30 – 12:30 (Eat, step outside, no OS study)
+
+---
+
+#### **SESSION 2: Virtual Memory &amp; Page Replacement**
+* **Time:** 12:30 – 15:30 (3.0 hours)
+* **Goal:** Ace address translation mechanics and manual page replacement traces.
+
+| Time | Target Focus | Active Recall Method |
+| :--- | :--- | :--- |
+| **12:30 - 13:20** | **Paging Mechanics:** Logical vs. Physical Address, TLB (Hit/Miss, EAT formula), Multi-level Page Tables. | **Diagramming:** Draw the complete hardware translation path from Virtual Address (VPN + Offset) through TLB to Page Table to Physical Address (PFN + Offset) from memory. |
+| **13:20 - 13:30** | *Break* | Quick walk/snack. |
+| **13:30 - 14:20** | **Page Replacement Algorithms:** FIFO, LRU, Optimal (OPT), Clock / Second Chance. Belady’s Anomaly. | **Manual Tracing (Crucial for Exams):** Pick a reference string (</pre></td>
+            <td><span class="score score-low">2.0</span></td>
+            <td>The solution is incomplete and cuts off mid-sentence. As a result, it fails mandatory requirements: it misses one of the core requested topics (Deadlocks) and omits recommended study resources.</td>
+        </tr>
+        
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

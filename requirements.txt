@@ -1,0 +1,4 @@
+google-genai
+anthropic(if workig with claude API)
+python-dotenv
+jupyter
