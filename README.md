@@ -1,70 +1,124 @@
-# GenAI Project: Prompt Evaluation with the Gemini API
+# Eval Labs
 
-A learning project. I worked through Anthropic's course on building with the
-Claude API and re-implemented its core ideas using Google's **Gemini API**, to
-understand how they work rather than just follow along.
+Eval Labs is a collection of Jupyter notebooks for learning and experimenting with generative AI APIs and prompt evaluation workflows. The repository demonstrates Gemini API chat patterns and reusable evaluation pipelines for grading model-generated solutions.
 
-The main idea: **how do you know if a prompt is actually good?** The notebooks
-build a small pipeline that generates test cases, runs a prompt on them, grades
-the outputs, and reports the scores.
+## Repository contents
 
-## What's in here
-
-| File | What it does |
+| File | Purpose |
 | --- | --- |
-| `GeminiAI.ipynb` | Gemini API basics: multi-turn chat helpers, an interactive chat loop, and streaming responses. |
-| `ClaudeAI.ipynb` | A minimal "hello world" call to the Claude API (the starting point from the course). |
-| `eval.ipynb` | Evaluation pipeline v1. Gemini generates AWS-related coding tasks (Python / JSON / regex), a prompt solves them, and each answer is graded. |
-| `evalExercise.ipynb` | Pipeline v2. Same as above, but each task also has its own `solution_criteria` that the grader must use. |
-| `PromptEvaluation.ipynb` | A reusable `PromptEvaluator` class: generates test ideas and inputs, runs a prompt over the dataset, grades it, and writes an HTML report. Demonstrated on a "one-day study plan" prompt. |
-| `dataset.json`, `results.json`, `report.html` | Sample output from `PromptEvaluation.ipynb` (see the note below). |
+| `GeminiAI.ipynb` | Gemini API basics, including multi-turn chat, interactive chat, and streaming responses. |
+| `eval.ipynb` | Basic AWS-focused evaluation pipeline for Python, JSON, and regex responses. |
+| `evalExercise.ipynb` | Evaluation pipeline with explicit per-task solution criteria. |
+| `PromptEvaluation.ipynb` | Reusable `PromptEvaluator` class for generating datasets, running prompts, grading answers, and producing reports. |
+| `dataset.json` | Evaluation data generated for the study-plan demo. |
+| `results.json` | Results from the AWS-style evaluation workflow. |
+| `results_study_plan.json` | Detailed scores and reasoning for the one-day study-plan evaluation. |
+| `report.html` | HTML report for prompt evaluation results. |
+| `report_study_plan.html` | HTML report for the study-plan evaluation demo. |
+| `requirements.txt` | Python dependencies. |
+| `.env.example` | Example environment variables for API authentication. |
+| `.gitignore` | Excludes environment files, virtual environments, notebook checkpoints, and editor metadata. |
 
-## How the grading works
+## Evaluation approach
 
-Each answer gets two scores from 0 to 10, and the final score is their average:
+The notebooks compare generated responses with a task-specific grading process:
 
-1. **Syntax check (code-based grader):** does the answer actually parse?
-   `json.loads` for JSON, `ast.parse` for Python, `re.compile` for regex.
-2. **Model grader (LLM-based):** Gemini acts as a reviewer and returns strengths,
-   weaknesses, reasoning and a score.
+1. Generate test scenarios and expected solution criteria.
+2. Run a prompt against each test case.
+3. Check deterministic properties such as JSON validity, Python syntax, or regex compilation.
+4. Use a Gemini model to evaluate quality against the task and criteria.
+5. Save structured JSON results and, in `PromptEvaluation.ipynb`, generate an HTML report.
 
-Combining a deterministic check with an LLM judge means a response can't score
-well just because it *sounds* right.
+The basic AWS notebooks combine a model score from 1–10 with a syntax score of 0 or 10, then calculate the average. The reusable `PromptEvaluator` class adds configurable concurrency, JSON datasets, strengths and weaknesses, pass-rate reporting, and HTML output.
 
-## Observation
+## Setup
 
-| Notebook | Average score |
-| --- | --- |
-| `eval.ipynb` (grader has only the task) | 7.83 |
-| `evalExercise.ipynb` (grader also gets `solution_criteria`) | 4.83 |
-
-With explicit criteria the grader was much stricter. A vague grader can make a
-prompt look better than it is.
-
-**Caveat:** the dataset was regenerated between these two runs, so this is an
-observation and not a controlled comparison. A fair test would run both graders
-on the same `dataset.json`.
-
-## Run it yourself
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/dhwani-datttani/GenAIProject.git
-cd GenAIProject
-pip install -r requirements.txt
+git clone https://github.com/dhwani-datttani/eval-labs.git
+cd eval-labs
+```
 
-cp .env.example .env        # then add your own API keys to .env
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+The repository uses:
+
+- `google-genai` for Gemini API calls
+- `python-dotenv` for loading environment variables
+- `jupyter` for running notebooks
+- `anthropic` only if you add a Claude API notebook or Claude API usage
+
+### 4. Configure API keys
+
+Copy `.env.example` to `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Then add the key required by the notebook you want to run:
+
+```dotenv
+GEMINI_API_KEY=your-gemini-api-key
+ANTHROPIC_API_KEY=your-anthropic-api-key
+```
+
+`.env` is ignored by Git. Never commit real API keys.
+
+## Running the notebooks
+
+Start Jupyter:
+
+```bash
 jupyter notebook
 ```
 
-- Gemini notebooks need `GEMINI_API_KEY`; `ClaudeAI.ipynb` needs `ANTHROPIC_API_KEY`.
-- Model names are set at the top of each notebook. Use one your key can access.
-- `eval.ipynb` and `evalExercise.ipynb` write to `dataset.json`, so running them
-  overwrites the sample dataset.
+Open the notebook you want to run:
 
-> **Note on sample files:** `dataset.json`, `results.json` and `report.html` are a
-> small sample (a single test case) from the study-plan demo, not a full run.
+- Start with `GeminiAI.ipynb` for basic Gemini chat examples.
+- Run `eval.ipynb` for a simple AWS prompt evaluation pipeline.
+- Run `evalExercise.ipynb` to test grading with explicit solution criteria.
+- Run `PromptEvaluation.ipynb` for a reusable evaluation and reporting workflow.
 
-## Credits
+Model names are defined at the top of each notebook. Update the `MODEL_NAME` value if a configured model is unavailable to your API key.
 
-Concepts follow Anthropic's course on building with the Claude API. The code is
-my own re-implementation using the Gemini API.
+## Example outputs
+
+The repository includes saved output from the evaluation experiments:
+
+- `dataset.json` contains generated test cases.
+- `results.json` contains individual AWS task results and reasoning.
+- `results_study_plan.json` contains the study-plan evaluation run.
+- `report.html` and `report_study_plan.html` are standalone reports that can be opened in a browser.
+
+The existing outputs are samples and may reflect runs from different datasets or model versions. Re-running a notebook can overwrite `dataset.json`, `results.json`, or the generated HTML report.
+
+## Notes
+
+- The `PromptEvaluation.ipynb` demo uses a one-day software engineering study plan as the evaluated prompt.
+- The AWS evaluation notebooks generate tasks for Python functions, JSON objects, and regular expressions.
+- LLM scores are subjective and can vary with the model and prompt configuration.
+- Combine model-based grading with deterministic checks when evaluating code or structured output.
