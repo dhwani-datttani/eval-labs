@@ -1,32 +1,120 @@
-[
-  {
-    "task": "Write a Python function that takes an S3 bucket name and returns True if it follows the S3 naming rules, otherwise False.",
-    "format": "python",
-    "solution_criteria": "Defines a function that returns a boolean. Checks the length is between 3 and 63 characters, allows only lowercase letters, numbers and hyphens, and rejects names that start or end with a hyphen."
-  },
-  {
-    "task": "Write a Python function using boto3 that takes a region name and returns a list of the instance IDs of all EC2 instances in the 'running' state.",
-    "format": "python",
-    "solution_criteria": "Uses boto3 to create an EC2 client or resource for the given region, filters on instance-state-name equal to running, and returns a list of instance IDs. Handles more than one reservation."
-  },
-  {
-    "task": "Write an IAM policy as a JSON object that allows read-only access (s3:GetObject and s3:ListBucket) to a bucket named reports-bucket.",
-    "format": "json",
-    "solution_criteria": "Valid IAM policy with Version 2012-10-17 and a Statement with Effect Allow. Includes the actions s3:GetObject and s3:ListBucket, and the resources arn:aws:s3:::reports-bucket and arn:aws:s3:::reports-bucket/*."
-  },
-  {
-    "task": "Write a JSON object describing an AWS Lambda function configuration with function name image-resizer, runtime python3.12, memory size 256 MB, timeout 30 seconds, and handler app.handler.",
-    "format": "json",
-    "solution_criteria": "Contains FunctionName, Runtime, MemorySize, Timeout and Handler with the exact requested values (256 and 30 as numbers), and no extra unrelated settings."
-  },
-  {
-    "task": "Write a regular expression that matches the ARN of an S3 object, such as arn:aws:s3:::my-bucket/path/file.txt.",
-    "format": "regex",
-    "solution_criteria": "Matches the prefix arn:aws:s3:::, then a bucket name, then a slash and an object key. Rejects a bucket-only ARN with no object key. Anchored so it matches the whole string."
-  },
-  {
-    "task": "Write a regular expression that matches an AWS access key ID: exactly 20 characters, starting with AKIA followed by 16 uppercase letters or digits.",
-    "format": "regex",
-    "solution_criteria": "Uses the literal prefix AKIA followed by exactly 16 characters from uppercase letters and digits, anchored so the total length is exactly 20."
-  }
-]
+{
+  "study_plan": [
+    {
+      "prompt_inputs": {
+        "experience": "Intermediate undergraduate computer science student with basic C programming and OS fundamentals knowledge.",
+        "learning_goals": "Cram for an Operating Systems midterm tomorrow using an intense, high-retention one-day schedule with active recall techniques.",
+        "topics": "Virtual Memory (paging, page replacement algorithms), Deadlocks (Banker's algorithm, detection/prevention), and Process Synchronization (semaphores, mutexes, classic concurrency problems)."
+      },
+      "solution_criteria": [
+        "Provides a compact, time-blocked 1-day study schedule covering Virtual Memory, Deadlocks, and Process Synchronization.",
+        "Explicitly incorporates active recall prompts or self-testing exercises during study blocks or breaks.",
+        "Includes designated rest breaks and recommends specific study resources suitable for Operating Systems topics."
+      ],
+      "task_description": "Write a compact, concise one-day study plan for a software engineering student, considering their current knowledge level, learning goals, and any specific topics they want to focus on. The plan should include a schedule of study sessions, recommended resources, and breaks to optimize learning and retention.",
+      "scenario": "Intermediate student cramming for an Operating Systems midterm on Virtual Memory, Deadlocks, and Process Synchronization, requiring an intense study schedule with active recall breaks."
+    },
+    {
+      "prompt_inputs": {
+        "experience": "Intermediate-level software engineering student with basic knowledge of distributed systems.",
+        "learning_goals": "Pass an upcoming system design interview by mastering scalable data architectures.",
+        "topics": "Database sharding and caching strategies."
+      },
+      "solution_criteria": [
+        "Includes a time-blocked one-day schedule with dedicated study sessions and breaks.",
+        "Covers both database sharding and caching strategies thoroughly.",
+        "Provides specific recommended resources tailored to an intermediate student."
+      ],
+      "task_description": "Write a compact, concise one-day study plan for a software engineering student, considering their current knowledge level, learning goals, and any specific topics they want to focus on. The plan should include a schedule of study sessions, recommended resources, and breaks to optimize learning and retention.",
+      "scenario": "Intermediate student preparing for a system design interview, focusing on database sharding and caching strategies."
+    },
+    {
+      "prompt_inputs": {
+        "experience": "Complete beginner with no programming experience.",
+        "learning_goals": "Be able to write small working Python programs by the end of the day.",
+        "topics": "Variables, conditionals, loops, and functions in Python."
+      },
+      "solution_criteria": [
+        "Provides a time-blocked one-day schedule that starts from absolute basics and builds up gradually.",
+        "Includes hands-on coding practice or small exercises in most study sessions, not only reading or watching.",
+        "Recommends beginner-friendly resources and includes breaks."
+      ],
+      "task_description": "Write a compact, concise one-day study plan for a software engineering student, considering their current knowledge level, learning goals, and any specific topics they want to focus on. The plan should include a schedule of study sessions, recommended resources, and breaks to optimize learning and retention.",
+      "scenario": "Complete beginner who wants to write their first working Python programs in a single day."
+    },
+    {
+      "prompt_inputs": {
+        "experience": "Advanced backend engineer comfortable with Docker and Linux, no Kubernetes experience.",
+        "learning_goals": "Understand core Kubernetes concepts well enough to deploy and expose a simple service tomorrow.",
+        "topics": "Pods, Deployments, Services, and basic kubectl usage."
+      },
+      "solution_criteria": [
+        "Provides a time-blocked one-day schedule covering Pods, Deployments, Services, and kubectl.",
+        "Takes the student's Docker and Linux background into account instead of re-teaching basics.",
+        "Includes at least one hands-on lab or exercise and recommends specific resources."
+      ],
+      "task_description": "Write a compact, concise one-day study plan for a software engineering student, considering their current knowledge level, learning goals, and any specific topics they want to focus on. The plan should include a schedule of study sessions, recommended resources, and breaks to optimize learning and retention.",
+      "scenario": "Experienced backend engineer who needs to learn Kubernetes fundamentals in one day for a new project."
+    },
+    {
+      "prompt_inputs": {
+        "experience": "Intermediate student with some machine learning coursework.",
+        "learning_goals": "Get a solid overview before a team meeting using only four hours of study time.",
+        "topics": "Linear regression, decision trees, neural networks, clustering, reinforcement learning, and model evaluation."
+      },
+      "solution_criteria": [
+        "Total scheduled study time does not exceed about four hours.",
+        "Prioritizes topics or states clearly which topics are skipped or only skimmed, because all six cannot be covered in depth.",
+        "Includes at least one short break and recommends specific resources."
+      ],
+      "task_description": "Write a compact, concise one-day study plan for a software engineering student, considering their current knowledge level, learning goals, and any specific topics they want to focus on. The plan should include a schedule of study sessions, recommended resources, and breaks to optimize learning and retention.",
+      "scenario": "Student with only four hours available and a topic list that is too broad for the time, requiring prioritization."
+    },
+    {
+      "prompt_inputs": {
+        "experience": "Intermediate student who knows basic data structures but struggles to solve problems under time pressure.",
+        "learning_goals": "Improve speed and accuracy on easy-to-medium coding interview problems in one day.",
+        "topics": "Arrays, hash maps, and the two-pointer technique."
+      },
+      "solution_criteria": [
+        "Provides a time-blocked one-day schedule covering arrays, hash maps, and two pointers.",
+        "Includes timed practice problems, not only reading about concepts.",
+        "Recommends specific practice resources or problem sets and includes breaks."
+      ],
+      "task_description": "Write a compact, concise one-day study plan for a software engineering student, considering their current knowledge level, learning goals, and any specific topics they want to focus on. The plan should include a schedule of study sessions, recommended resources, and breaks to optimize learning and retention.",
+      "scenario": "Intermediate student preparing for coding interviews, focusing on arrays, hash maps, and the two-pointer technique."
+    }
+  ],
+  "aws_code": [
+    {
+      "task": "Write a Python function that takes an S3 bucket name and returns True if it follows the S3 naming rules, otherwise False.",
+      "format": "python",
+      "solution_criteria": "Defines a function that returns a boolean. Checks the length is between 3 and 63 characters, allows only lowercase letters, numbers and hyphens, and rejects names that start or end with a hyphen."
+    },
+    {
+      "task": "Write a Python function using boto3 that takes a region name and returns a list of the instance IDs of all EC2 instances in the 'running' state.",
+      "format": "python",
+      "solution_criteria": "Uses boto3 to create an EC2 client or resource for the given region, filters on instance-state-name equal to running, and returns a list of instance IDs. Handles more than one reservation."
+    },
+    {
+      "task": "Write an IAM policy as a JSON object that allows read-only access (s3:GetObject and s3:ListBucket) to a bucket named reports-bucket.",
+      "format": "json",
+      "solution_criteria": "Valid IAM policy with Version 2012-10-17 and a Statement with Effect Allow. Includes the actions s3:GetObject and s3:ListBucket, and the resources arn:aws:s3:::reports-bucket and arn:aws:s3:::reports-bucket/*."
+    },
+    {
+      "task": "Write a JSON object describing an AWS Lambda function configuration with function name image-resizer, runtime python3.12, memory size 256 MB, timeout 30 seconds, and handler app.handler.",
+      "format": "json",
+      "solution_criteria": "Contains FunctionName, Runtime, MemorySize, Timeout and Handler with the exact requested values (256 and 30 as numbers), and no extra unrelated settings."
+    },
+    {
+      "task": "Write a regular expression that matches the ARN of an S3 object, such as arn:aws:s3:::my-bucket/path/file.txt.",
+      "format": "regex",
+      "solution_criteria": "Matches the prefix arn:aws:s3:::, then a bucket name, then a slash and an object key. Rejects a bucket-only ARN with no object key. Anchored so it matches the whole string."
+    },
+    {
+      "task": "Write a regular expression that matches an AWS access key ID: exactly 20 characters, starting with AKIA followed by 16 uppercase letters or digits.",
+      "format": "regex",
+      "solution_criteria": "Uses the literal prefix AKIA followed by exactly 16 characters from uppercase letters and digits, anchored so the total length is exactly 20."
+    }
+  ]
+}
