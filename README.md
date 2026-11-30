@@ -1,37 +1,47 @@
 # Eval Labs
 
-Eval Labs is a collection of Jupyter notebooks for learning and experimenting with generative AI APIs and prompt evaluation workflows. The repository demonstrates Gemini API chat patterns and reusable evaluation pipelines for grading model-generated solutions.
+A collection of Jupyter Notebook experiments for working with Gemini and evaluating AI-generated responses.
 
-## Repository contents
+Eval Labs includes basic Gemini chat examples, multi-turn and streaming conversations, reusable prompt-evaluation tooling, deterministic output checks, model-based grading, JSON results, and browser-ready HTML reports.
+
+## Highlights
+
+- Build and maintain multi-turn Gemini conversations
+- Stream model responses
+- Generate diverse prompt-evaluation test cases
+- Run prompts at configurable concurrency
+- Grade responses with Gemini on a 1–10 scale
+- Combine LLM-based evaluation with deterministic syntax and format checks
+- Export structured JSON results and HTML reports
+
+## Repository structure
 
 | File | Purpose |
 | --- | --- |
-| `GeminiAI.ipynb` | Gemini API basics, including multi-turn chat, interactive chat, and streaming responses. |
-| `eval.ipynb` | Basic AWS-focused evaluation pipeline for Python, JSON, and regex responses. |
-| `evalExercise.ipynb` | Evaluation pipeline with explicit per-task solution criteria. |
-| `PromptEvaluation.ipynb` | Reusable `PromptEvaluator` class for generating datasets, running prompts, grading answers, and producing reports. |
-| `dataset.json` | Evaluation data generated for the study-plan demo. |
-| `results.json` | Results from the AWS-style evaluation workflow. |
-| `results_study_plan.json` | Detailed scores and reasoning for the one-day study-plan evaluation. |
-| `report.html` | HTML report for prompt evaluation results. |
-| `report_study_plan.html` | HTML report for the study-plan evaluation demo. |
-| `requirements.txt` | Python dependencies. |
-| `.env.example` | Example environment variables for API authentication. |
-| `.gitignore` | Excludes environment files, virtual environments, notebook checkpoints, and editor metadata. |
+| `GeminiAI.ipynb` | Gemini API examples: chat, multi-turn conversation, interactive chat, and streaming |
+| `PromptEvaluation.ipynb` | Reusable `PromptEvaluator` workflow for dataset generation, grading, JSON results, and HTML reports |
+| `eval.ipynb` | AWS-focused prompt-evaluation examples |
+| `evalExercise.ipynb` | Evaluation exercises with explicit solution criteria |
+| `dataset.json` | Generated test cases used by the evaluation demos |
+| `results_study_plan.json` | Results from the study-plan evaluation demo |
+| `report_study_plan.html` | Standalone HTML report for the study-plan demo |
+| `requirements.txt` | Python dependencies |
+| `.env.example` | Example Gemini API key configuration |
 
 ## Evaluation approach
 
-The notebooks compare generated responses with a task-specific grading process:
+The reusable evaluation workflow follows these steps:
 
-1. Generate test scenarios and expected solution criteria.
-2. Run a prompt against each test case.
-3. Check deterministic properties such as JSON validity, Python syntax, or regex compilation.
-4. Use a Gemini model to evaluate quality against the task and criteria.
-5. Save structured JSON results and, in `PromptEvaluation.ipynb`, generate an HTML report.
+1. Generate distinct test scenarios for a prompt.
+2. Create realistic prompt inputs and measurable solution criteria.
+3. Execute the prompt for every test case.
+4. Check deterministic properties where applicable, such as valid JSON or Python syntax.
+5. Grade each response against the task and criteria using Gemini.
+6. Save scores and reasoning as JSON and generate an HTML report.
 
-The basic AWS notebooks combine a model score from 1–10 with a syntax score of 0 or 10, then calculate the average. The reusable `PromptEvaluator` class adds configurable concurrency, JSON datasets, strengths and weaknesses, pass-rate reporting, and HTML output.
+The notebooks separate generated content, test criteria, model scores, and evaluation reasoning so experiment results remain structured and reviewable.
 
-## Setup
+## Getting started
 
 ### 1. Clone the repository
 
@@ -40,19 +50,19 @@ git clone https://github.com/dhwani-datttani/eval-labs.git
 cd eval-labs
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it on macOS or Linux:
+macOS or Linux:
 
 ```bash
 source .venv/bin/activate
 ```
 
-Activate it on Windows:
+Windows:
 
 ```bash
 .venv\Scripts\activate
@@ -64,61 +74,60 @@ Activate it on Windows:
 pip install -r requirements.txt
 ```
 
-The repository uses:
+Dependencies include:
 
-- `google-genai` for Gemini API calls
-- `python-dotenv` for loading environment variables
+- `google-genai` for Gemini API access
+- `python-dotenv` for environment variable loading
 - `jupyter` for running notebooks
-- `anthropic` only if you add a Claude API notebook or Claude API usage
 
-### 4. Configure API keys
+### 4. Configure a Gemini API key
 
-Copy `.env.example` to `.env`:
+Copy the example environment file:
 
 ```bash
 cp .env.example .env
 ```
 
-Then add the key required by the notebook you want to run:
+On Windows, use:
 
-```dotenv
-GEMINI_API_KEY=your-gemini-api-key
-ANTHROPIC_API_KEY=your-anthropic-api-key
+```powershell
+Copy-Item .env.example .env
 ```
 
-`.env` is ignored by Git. Never commit real API keys.
+Add your key to `.env`:
 
-## Running the notebooks
+```dotenv
+GEMINI_API_KEY=your-gemini-api-key-here
+```
 
-Start Jupyter:
+Keep `.env` private. It is excluded by `.gitignore` and should never be committed.
+
+## Run the notebooks
+
+Launch Jupyter Notebook:
 
 ```bash
 jupyter notebook
 ```
 
-Open the notebook you want to run:
+Recommended starting points:
 
-- Start with `GeminiAI.ipynb` for basic Gemini chat examples.
-- Run `eval.ipynb` for a simple AWS prompt evaluation pipeline.
-- Run `evalExercise.ipynb` to test grading with explicit solution criteria.
-- Run `PromptEvaluation.ipynb` for a reusable evaluation and reporting workflow.
+1. Open `GeminiAI.ipynb` for the Gemini API basics.
+2. Open `PromptEvaluation.ipynb` for the reusable prompt-evaluation and reporting workflow.
+3. Open `eval.ipynb` or `evalExercise.ipynb` for AWS-style evaluation exercises.
 
-Model names are defined at the top of each notebook. Update the `MODEL_NAME` value if a configured model is unavailable to your API key.
+Check the `MODEL_NAME` values in each notebook and replace them with a Gemini model available to your API key.
 
 ## Example outputs
 
-The repository includes saved output from the evaluation experiments:
+- `dataset.json` contains generated evaluation cases.
+- `results_study_plan.json` contains scores and reasoning from the study-plan run.
+- `report_study_plan.html` can be opened directly in a browser.
 
-- `dataset.json` contains generated test cases.
-- `results.json` contains individual AWS task results and reasoning.
-- `results_study_plan.json` contains the study-plan evaluation run.
-- `report.html` and `report_study_plan.html` are standalone reports that can be opened in a browser.
-
-The existing outputs are samples and may reflect runs from different datasets or model versions. Re-running a notebook can overwrite `dataset.json`, `results.json`, or the generated HTML report.
+Saved outputs are experiment snapshots. Model names, prompts, and API behavior can change over time, so rerunning a notebook may produce different results.
 
 ## Notes
 
-- The `PromptEvaluation.ipynb` demo uses a one-day software engineering study plan as the evaluated prompt.
-- The AWS evaluation notebooks generate tasks for Python functions, JSON objects, and regular expressions.
-- LLM scores are subjective and can vary with the model and prompt configuration.
-- Combine model-based grading with deterministic checks when evaluating code or structured output.
+- Model-based evaluation is useful but subjective; scores should be reviewed alongside deterministic checks and qualitative reasoning.
+- The result files demonstrate the output format and are not guarantees of current model behavior.
+- API keys are loaded through environment variables and are not stored in the notebooks.
